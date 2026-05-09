@@ -1,0 +1,493 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background: #111;
+  color: #e0e0e0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ================================================================
+   MENU SCREEN
+   ================================================================ */
+
+#menu-screen {
+  height: 100%;
+  overflow-y: auto;
+  background: #111;
+}
+
+#menu-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+/* ---- Top bar ---- */
+#menu-topbar {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  background: rgba(17,17,17,0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 10;
+  margin-bottom: 24px;
+}
+
+#menu-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #f5f5f5;
+  letter-spacing: -0.3px;
+}
+
+/* ---- Drop zone ---- */
+#drop-zone {
+  border: 1.5px dashed #2a2a2a;
+  border-radius: 16px;
+  padding: 44px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background: #161616;
+  outline: none;
+  margin-bottom: 36px;
+}
+
+#drop-zone:hover,
+#drop-zone:focus-visible,
+#drop-zone.drag-over {
+  border-color: #e05d44;
+  background: rgba(224, 93, 68, 0.04);
+}
+
+#drop-zone.drag-over {
+  transform: scale(1.005);
+}
+
+.drop-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #1c1c1c;
+  color: #555;
+  margin-bottom: 4px;
+  transition: color 0.25s, background 0.25s;
+}
+
+#drop-zone:hover .drop-icon,
+#drop-zone.drag-over .drop-icon {
+  color: #e05d44;
+  background: rgba(224, 93, 68, 0.08);
+}
+
+.drop-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #999;
+}
+
+.drop-hint {
+  font-size: 13px;
+  color: #444;
+}
+
+/* ---- Library ---- */
+#library-section {
+  min-height: 100px;
+}
+
+#library-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+#library-header h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#file-count {
+  font-size: 13px;
+  color: #444;
+}
+
+/* ---- Empty state ---- */
+#empty-library {
+  text-align: center;
+  padding: 56px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+#empty-library p {
+  font-size: 15px;
+  color: #444;
+}
+
+#empty-library .empty-sub {
+  font-size: 13px;
+  color: #333;
+}
+
+/* ---- PDF card grid ---- */
+#library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.pdf-card {
+  background: #181818;
+  border: 1px solid #222;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.18s, box-shadow 0.25s;
+  position: relative;
+}
+
+.pdf-card:hover {
+  border-color: #3a3a3a;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+.pdf-thumb {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background-color: #1a1a1a;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: top center;
+  border-bottom: 1px solid #222;
+}
+
+.pdf-thumb-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdf-thumb-error::after {
+  content: "PDF";
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  letter-spacing: 1px;
+}
+
+.pdf-info {
+  padding: 12px 14px;
+}
+
+.pdf-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #ccc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.pdf-meta {
+  font-size: 12px;
+  color: #555;
+  margin-top: 3px;
+}
+
+.card-delete {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  border: none;
+  border-radius: 8px;
+  color: #888;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s, background 0.15s;
+}
+
+.pdf-card:hover .card-delete {
+  opacity: 1;
+}
+
+.card-delete:hover {
+  background: #dc3c3c;
+  color: #fff;
+}
+
+/* ================================================================
+   VIEWER SCREEN
+   ================================================================ */
+
+#viewer-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #1a1a1a;
+}
+
+/* ---- Toolbar ---- */
+#toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  background: #181818;
+  border-bottom: 1px solid #222;
+  padding: 0 10px;
+  user-select: none;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.toolbar-left,
+.toolbar-center,
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toolbar-left {
+  min-width: 0;
+  flex: 1;
+}
+
+.toolbar-center {
+  flex: 0 0 auto;
+}
+
+.toolbar-right {
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.tb-divider {
+  width: 1px;
+  height: 18px;
+  background: #2a2a2a;
+  margin: 0 6px;
+}
+
+.tb-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: #888;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tb-icon:hover {
+  background: #2a2a2a;
+  color: #ddd;
+}
+
+.tb-icon:active {
+  background: #333;
+}
+
+.tb-icon:disabled {
+  opacity: 0.25;
+  cursor: default;
+  background: transparent;
+}
+
+.tb-danger:hover {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+}
+
+#pdf-title {
+  font-size: 13px;
+  color: #666;
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-left: 4px;
+}
+
+#page-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #666;
+}
+
+.page-sep {
+  color: #444;
+}
+
+#page-input {
+  width: 34px;
+  height: 24px;
+  text-align: center;
+  font-size: 13px;
+  font-family: inherit;
+  background: #222;
+  color: #ddd;
+  border: 1px solid #333;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+#page-input:focus {
+  border-color: #e05d44;
+}
+
+#zoom-level {
+  font-size: 13px;
+  color: #666;
+  min-width: 44px;
+  text-align: center;
+}
+
+/* ---- Viewer ---- */
+#viewer-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  scroll-snap-type: y mandatory;
+  background: #252525;
+}
+
+#viewer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+  gap: 16px;
+}
+
+.page-wrapper {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.2);
+  background: #fff;
+  line-height: 0;
+  border-radius: 2px;
+}
+
+.page-wrapper canvas {
+  display: block;
+}
+
+/* ---- Loading ---- */
+#loading-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17,17,17,0.9);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  gap: 16px;
+}
+
+#loading-overlay p {
+  font-size: 13px;
+  color: #666;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 2.5px solid #2a2a2a;
+  border-top-color: #e05d44;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Scrollbars ---- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  #menu-inner {
+    padding: 0 16px 32px;
+  }
+
+  #drop-zone {
+    padding: 32px 16px;
+    border-radius: 12px;
+  }
+
+  #library-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+
+  #pdf-title {
+    display: none;
+  }
+
+  .toolbar-left {
+    flex: 0;
+  }
+}

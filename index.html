@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Viewer</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <!-- ======== MAIN MENU ======== -->
+  <div id="menu-screen">
+    <div id="menu-inner">
+      <!-- Top bar -->
+      <div id="menu-topbar">
+        <div id="menu-brand">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="2" width="14" height="20" rx="2" stroke="#e05d44" stroke-width="1.8"/>
+            <path d="M7 2h8l5 5v13a2 2 0 01-2 2H7" stroke="#e05d44" stroke-width="1.8" fill="none"/>
+            <polyline points="15 2 15 7 20 7" stroke="#e05d44" stroke-width="1.8" fill="none"/>
+          </svg>
+          <span>PDF Viewer</span>
+        </div>
+      </div>
+
+      <!-- Upload area -->
+      <input type="file" id="file-input" accept=".pdf" multiple hidden />
+      <div id="drop-zone" tabindex="0">
+        <div class="drop-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 16V3m0 0l4 4m-4-4L8 7"/>
+            <path d="M2 17l.62 2.48A2 2 0 004.56 21h14.88a2 2 0 001.94-1.52L22 17"/>
+          </svg>
+        </div>
+        <p class="drop-title">Drop PDFs here or click to browse</p>
+        <p class="drop-hint">Supports multiple files</p>
+      </div>
+
+      <!-- Library -->
+      <div id="library-section">
+        <div id="library-header">
+          <h2>Recent files</h2>
+          <span id="file-count"></span>
+        </div>
+        <div id="library-grid"></div>
+        <div id="empty-library">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.2" stroke-linecap="round">
+            <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="8" y1="15" x2="12" y2="15"/>
+          </svg>
+          <p>No files yet</p>
+          <p class="empty-sub">Upload a PDF to get started</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== VIEWER ======== -->
+  <div id="viewer-screen" style="display:none;">
+    <div id="toolbar">
+      <div class="toolbar-left">
+        <button id="back-btn" title="Back to Library" class="tb-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span id="pdf-title"></span>
+      </div>
+
+      <div class="toolbar-center">
+        <button id="prev-btn" title="Previous Page" class="tb-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span id="page-info">
+          <input id="page-input" type="text" value="1" />
+          <span class="page-sep">/</span>
+          <span id="page-count">1</span>
+        </span>
+        <button id="next-btn" title="Next Page" class="tb-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <div class="tb-divider"></div>
+
+        <button id="zoom-out-btn" title="Zoom Out" class="tb-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <span id="zoom-level">100%</span>
+        <button id="zoom-in-btn" title="Zoom In" class="tb-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button id="fit-width-btn" title="Fit Width" class="tb-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+        </button>
+      </div>
+
+      <div class="toolbar-right">
+        <button id="download-btn" title="Download" class="tb-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0l-4-4m4 4l4-4"/><path d="M2 17l.62 2.48A2 2 0 004.56 21h14.88a2 2 0 001.94-1.52L22 17"/></svg>
+        </button>
+        <button id="delete-btn" title="Remove from Library" class="tb-icon tb-danger">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 3h4a1 1 0 011 1v2H9V4a1 1 0 011-1z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="viewer-container">
+      <div id="viewer"></div>
+    </div>
+
+    <div id="loading-overlay" style="display:none;">
+      <div class="spinner"></div>
+      <p>Loading PDF...</p>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>
